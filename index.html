@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thomas Zieser | IT Operations Specialist</title>
+<!-- Optional pixel font. If it fails to load, the monospace fallback is used. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: "Reactor7";
+    src: url("fonts/Reactor7.ttf") format("truetype");
+    font-display: swap;
+  }
+  :root {
+    --win-top: #2b3fd6;
+    --win-bottom: #00063a;
+    --border: #d6d6e4;
+    --text: #ffffff;
+    --dim: #9aa3d8;
+    --gold: #f2d95c;
+    --page: #05071c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--page);
+    color: var(--text);
+    font-family: "Reactor7", "VT323", "Courier New", monospace;
+    font-size: 22px;
+    line-height: 1.35;
+    min-height: 100vh;
+    padding: 16px;
+  }
+  /* Scanline overlay: delete this block if you don't like it */
+  body::after {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.18) 3px);
+  }
+
+  /* The signature blue FF7 window */
+  .window {
+    background: linear-gradient(to bottom, var(--win-top), var(--win-bottom));
+    border: 3px solid var(--border);
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 2px #5a5a78, 3px 3px 0 #000;
+    padding: 16px 20px;
+    text-shadow: 2px 2px 0 #000;
+  }
+  h1, h2, h3 { font-weight: normal; margin: 0 0 8px; }
+  h1 { font-size: 34px; color: var(--gold); }
+  h2 { font-size: 30px; color: var(--gold); }
+  h3 { font-size: 24px; }
+  p { margin: 0 0 10px; }
+  a { color: #8fe0ff; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  .layout {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-areas: "status status" "menu content";
+    gap: 12px;
+  }
+  .menu { grid-area: menu; }
+  .content { grid-area: content; min-height: 340px; }
+.status {
+    grid-area: status;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center;
+    gap: 6px;
+    padding: 18px 20px;
+  }
+  .status h1 { font-size: 52px; margin: 0; letter-spacing: 2px; }
+  .status-actions {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 10px 24px;
+    margin-top: 8px;
+  }
+  .status-actions .sound-btn { margin-top: 0; }
+
+  /* Menu with pointing-hand cursor */
+  .menu ul { list-style: none; margin: 0; padding: 0; }
+  .menu button {
+    all: unset;
+    display: block; width: 100%;
+    padding: 4px 4px 4px 34px;
+    cursor: pointer;
+    position: relative;
+    font-size: 26px;
+    text-shadow: 2px 2px 0 #000;
+    color: var(--text);
+  }
+  .menu button[aria-current="true"]::before {
+    content: "\261E";           /* pointing hand */
+    position: absolute; left: 4px;
+    animation: bob 0.8s steps(2) infinite;
+  }
+  .menu button:hover { color: var(--gold); }
+  @keyframes bob { 50% { transform: translateX(4px); } }
+
+  /* HP/MP style bars for skills */
+  .stat { display: grid; grid-template-columns: 150px 1fr 40px; gap: 10px; align-items: center; margin-bottom: 6px; }
+  .bar { height: 12px; background: #000; border: 2px solid var(--border); border-radius: 3px; }
+  .bar > span { display: block; height: 100%; background: linear-gradient(to bottom, #fff27a, #e08a00); }
+
+  .entry { margin-bottom: 14px; }
+  .meta { color: var(--dim); }
+  .hint { color: var(--dim); font-size: 18px; }
+  .toggle {
+    all: unset; cursor: pointer; color: #8fe0ff; text-decoration: underline;
+    text-shadow: none; font-size: 20px;
+  }
+
+  /* Game mode: one section visible at a time */
+  section[hidden] { display: none; }
+  .sound-btn {
+    all: unset;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 6px;
+    padding: 4px 14px 4px 10px;
+    background: linear-gradient(to bottom, var(--win-top), var(--win-bottom));
+    border: 3px solid var(--border);
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 2px #5a5a78, 2px 2px 0 #000;
+    text-shadow: 2px 2px 0 #000;
+    font-size: 22px;
+    color: var(--text);
+  }
+  .sound-btn:hover { color: var(--gold); }
+  .sound-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .sound-btn .ico-x { display: none; }
+  .sound-btn[aria-pressed="false"] .ico-x { display: inline; }
+  body.plain .sound-btn { background: none; border: 1px solid #999; box-shadow: none; text-shadow: none; color: #111; border-radius: 4px; }
+
+  @media (max-width: 700px) {
+    
+    body { font-size: 20px; padding: 8px; }
+    .layout { grid-template-columns: 1fr; grid-template-areas: "status" "menu" "content"; }
+    .menu ul { display: grid; grid-template-columns: 1fr 1fr; }
+    .stat { grid-template-columns: 110px 1fr 36px; }
+        .status h1 { font-size: 36px; }
+  }
+
+  /* Plain résumé mode: for recruiters in a hurry */
+  body.plain {
+    background: #fff; color: #111;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+  }
+  body.plain::after { display: none; }
+  body.plain .window { background: none; border: 0; box-shadow: none; padding: 0; text-shadow: none; border-radius: 0; }
+  body.plain .layout { display: block; max-width: 720px; }
+  body.plain .menu { display: none; }
+  body.plain .window { margin-bottom: 16px; }
+  body.plain h1, body.plain h2 { color: #111; }
+  body.plain h2 { border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-top: 18px; }
+  body.plain .meta, body.plain .hint { color: #555; }
+  body.plain a, body.plain .toggle { color: #0645ad; }
+  body.plain .bar { border-color: #999; background: #eee; }
+  body.plain .bar > span { background: #555; }
+
+  @media (prefers-reduced-motion: reduce) { .menu button[aria-current="true"]::before { animation: none; } }
+</style>
+</head>
+<body>
+ <!-- ===== TOP: STATUS BAR (your header info) ===== -->
+  <div class="layout">
+<header class="window status">
+  <h1>Thomas Zieser</h1>
+  <div class="meta">Class: IT Operations Management &nbsp;|&nbsp; Location: Maple Shade, New Jersey</div>
+  <div class="status-actions">
+    <span>Status: <span style="color:var(--gold)">Open to work</span></span>
+    <button class="toggle" id="plainToggle" aria-pressed="false">Show plain résumé</button>
+
+<button class="sound-btn" id="soundToggle" aria-pressed="false">
+  <svg width="32" height="32" viewBox="0 0 8 8" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+    <!-- speaker: always visible -->
+    <rect x="0" y="3" width="2" height="2"/>
+    <rect x="2" y="2" width="1" height="4"/>
+    <rect x="3" y="1" width="1" height="6"/>
+    <rect x="5" y="3" width="1" height="2"/>
+    <rect x="7" y="2" width="1" height="4"/>
+    <!-- red X: only shown when muted -->
+    <g class="ico-x" fill="#ff5a5a">
+      <rect x="0" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/>
+      <rect x="2" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/>
+      <rect x="4" y="4" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/>
+      <rect x="6" y="6" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/>
+      <rect x="7" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/>
+      <rect x="5" y="2" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/>
+      <rect x="3" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/>
+      <rect x="1" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/>
+    </g>
+  </svg>
+  <span id="soundLabel">Sound: off</span>
+</button>
+    </div>
+  </header>
+
+
+  <!-- ===== LEFT: MENU ===== -->
+  <nav class="window menu" aria-label="Sections">
+    <ul id="menuList"></ul>
+    <p class="hint" style="margin-top:14px">Use ↑ ↓ and Enter, or click.</p>
+  </nav>
+
+  <!-- ===== RIGHT: CONTENT. EDIT THE TEXT INSIDE EACH SECTION ===== -->
+  <main class="window content" id="content">
+
+    <section id="about" data-label="About">
+      <h2>About Me:</h2>
+      <p>Tom is an IT Operations Specialist with over 10 years of experience in managing and opti T infrastructure and operations. He brings leadership, versatility and enthusiasm to every challenge he faces.</p>
+      <br>
+      <p>From 2005 to 2009, he studied at Wentworth Institute of Technology in Boston, earning a   of Science in Computer Networking & Information Systems.</p>
+      <br>
+      <p>Tom is a husband and father, currently seeking employment opportunities that allow him t ge his skills and experience in IT operations and infrastructure management.</p>
+    </section>
+
+    <section id="experience" data-label="Experience">
+      <h2>Experience</h2>
+      <div class="entry">
+        <h3>Vice President of Operations, JACE Systems</h3>
+        <div class="meta">April 2016 to August 2026</div>
+        <p>Progressed from managing day-to-day IT and operations to 
+directing enterprise-wide operations for a ~$1M annual revenue medical device manufacturer and healthcare 
+billing organization; led a multi-year digital transformation migrating legacy systems to a cloud-based RCM and Microsoft 365 environment</p>
+        <h3> Regional Sales & Technical Services Manager (Southwest), JACE Systems</h3>
+        <div class="meta">October 2012 to August 2026</div>
+        <p>Assumed full responsibility for the Southwest territory following a predecessor’s departure, covering sales, equipment delivery, and technical support for orthopedic practices and surgical centers.
+<br>
+<br>
+Deployed and standardized 10 workstations for the regional sales team, reducing setup time to 2 hours and giving field staff secure remote support.
+<br>
+<br>
+Implemented Zimbra Collaboration as a HIPAA-compliant platform for 16 users, replacing standard email for transmitting patient orders and securing protected health information in transit.</p>
+      </div>
+      <div class="entry">
+        <h3>Technical Support Representative III, UpSource, Inc.</h3>
+        <div class="meta">October 2011 to October 2012</div>
+        <p>Delivered tier-3 technical support for The Neat Company's hardware and OCR software using Oracle RightNow CRM, resolving 
+high-priority client escalations.</p>
+      </div>
+    </section>
+
+    <section id="skills" data-label="Skills">
+      <h2>Skills</h2>
+      <!-- data-level is 0 to 100. Change names and numbers freely. -->
+      <div class="stat" data-level="90"><span>Cloud Migrations</span><div class="bar"><span></span></div><b></b></div>
+      <div class="stat" data-level="80"><span>Business Continuity</span><div class="bar"><span></span></div><b></b></div>
+      <div class="stat" data-level="70"><span>Revenue Cycle Management</span><div class="bar"><span></span></div><b></b></div>
+      <div class="stat" data-level="60"><span>Compliance Analysis</span><div class="bar"><span></span></div><b></b></div>
+    </section>
+
+    <section id="projects" data-label="Projects">
+      <h2>Projects</h2>
+            <div class="entry">
+        <h3>Business Continuity Initiative</h3>
+        <p>Implemented HIPAA-compliant remote access solutions (LogMeIn, RealVNC) to ensure revenue continuity during crises. Scheduled and executed remote access protocols months prior to COVID-19 lockdowns.<a href="#">Link</a></p>
+      </div>
+      <div class="entry">
+        <h3>Workflow Modernization Initiative</h3>
+        <p>Deployed HIPAA-compliant, cloud-based workflow solutions (Citrix Sharefile), improving efficiency and ensuring regulatory compliance. Changed workflow from paper-based filing to digital processes (OCR, Cloud-based storage).<a href="#">Link</a></p>
+      </div>
+      <div class="entry">
+        <h3>License Optimization Initiative</h3>
+        <p>Analyzed Microsoft 365 license usage and implemented optimization strategies, resulting in cost savings of over 20% annually.<a href="#">Link</a></p>
+      </div>
+      <div class="entry">
+        <h3>PBX Replacement Project</h3>
+        <p>Implemented Microsoft Teams for improved communication and collaboration. Successfully retired PBX system and terminated contract with telecomm provider, saving over 10% per year in expenses.<a href="#">Link</a></p>
+      </div>
+      <div class="entry">
+        <h3>Data Migration Project</h3>
+        <p>Utilized Microsoft 365 licenses to facilitate seamless data migration to a HIPAA-compliant SharePoint environment.<a href="#">Link</a></p>
+      </div>
+      <div class="entry">
+        <h3>EDI Integration Project</h3>
+        <p>In the wake of the 2021 Change Healthcare cybersecurity incident, Tom was able to quikcly integrate a new EDI (OfficeAlly) within the existing infrastructure.<a href="#">Link</a></p>
+      </div>
+       <div class="entry">
+        <h3>Revenue Cycle Management Migration Project</h3>
+        <p>JACE Systems utilized a Progress-based legacy server for electronic claims billing which consumed significant resources. Tom was able to implement a new cloud-based solution, and further enhancing operational efficiency and provider remittance turnaround time.<a href="#">Link</a></p>
+      </div>
+    </section>
+
+    <section id="contact" data-label="Contact">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:ziesert@gmail.com">ziesert@gmail.com</a></p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/thomas-zieser-00b7632bb/">https://www.linkedin.com/in/thomas-zieser-00b7632bb/</a></p>
+      <p>Résumé: <a href="c:\Users\TomZieserJr\Documents\Thomas_Zieser_Resume 2026.pdf">Download PDF</a></p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const sections = Array.from(document.querySelectorAll("#content section"));
+  const menuList = document.getElementById("menuList");
+  const toggle = document.getElementById("plainToggle");
+  let current = 0;
+  let plain = false;
+
+  // Build the menu from the sections
+  sections.forEach((sec, i) => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.textContent = sec.dataset.label;
+    btn.addEventListener("click", () => select(i));
+    li.appendChild(btn);
+    menuList.appendChild(li);
+  });
+  const buttons = Array.from(menuList.querySelectorAll("button"));
+
+  // Fill the skill bars
+  document.querySelectorAll(".stat").forEach(stat => {
+    const level = Number(stat.dataset.level) || 0;
+    stat.querySelector(".bar > span").style.width = level + "%";
+    stat.querySelector("b").textContent = level;
+  });
+
+  function select(i) {
+    blip();
+    current = (i + sections.length) % sections.length;
+    sections.forEach((sec, n) => { sec.hidden = !plain && n !== current; });
+    buttons.forEach((b, n) => b.setAttribute("aria-current", n === current ? "true" : "false"));
+  }
+
+  // Keyboard: arrows move, Enter is handled natively by the focused button
+  document.addEventListener("keydown", e => {
+    if (plain) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); select(current + 1); buttons[current].focus(); }
+    if (e.key === "ArrowUp")   { e.preventDefault(); select(current - 1); buttons[current].focus(); }
+  });
+
+  // Plain résumé toggle
+  toggle.addEventListener("click", () => {
+    plain = !plain;
+    document.body.classList.toggle("plain", plain);
+    toggle.setAttribute("aria-pressed", String(plain));
+    toggle.textContent = plain ? "Back to game view" : "Show plain résumé";
+    select(current);
+  });
+  // ===== Sound =====
+  const soundBtn = document.getElementById("soundToggle");
+  let soundOn = false;
+  let audioCtx = null;
+
+  function blip() {
+    if (!soundOn) return;
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "square";
+    osc.frequency.setValueAtTime(1000, t);
+    osc.frequency.setValueAtTime(1400, t + 0.04);
+    gain.gain.setValueAtTime(0.08, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + 0.1);
+  }
+
+  soundBtn.addEventListener("click", () => {
+    soundOn = !soundOn;
+    soundBtn.setAttribute("aria-pressed", String(soundOn));
+    document.getElementById("soundLabel").textContent = soundOn ? "Sound: on" : "Sound: off";
+    if (soundOn) blip();
+  });
+
+  select(0);
+</script>
+</body>
+</html>
