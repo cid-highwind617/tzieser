@@ -116,6 +116,22 @@
     text-decoration-thickness: 2px;
     text-underline-offset: 5px;
   }
+  .company {
+    background: rgba(0, 0, 30, 0.35);
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+  }
+  .company-name {
+    font-size: 28px;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    margin-bottom: 12px;
+  }
+  .company .entry:last-child { margin-bottom: 0; }
+  .entry h4 { font-size: 24px; font-weight: normal; margin: 0 0 4px; }
   .meta { color: var(--dim); }
   .hint { color: var(--dim); font-size: 18px; }
   .toggle {
@@ -151,6 +167,7 @@
     .layout { grid-template-columns: 1fr; grid-template-areas: "status" "menu" "content"; }
     .menu ul { display: grid; grid-template-columns: 1fr 1fr; }
     .entry h3 { font-size: 24px; }
+    .company-name { font-size: 24px; }
     .stat { grid-template-columns: 110px 1fr 36px; }
         .status h1 { font-size: 36px; }
   }
@@ -172,6 +189,8 @@
   body.plain a, body.plain .toggle { color: #0645ad; }
   body.plain .bar { border-color: #999; background: #eee; }
   body.plain .bar > span { background: #555; }
+  body.plain .company { background: none; border: 0; border-top: 1px solid #ccc; border-radius: 0; padding: 8px 0 0; }
+  body.plain h4 { font-weight: bold; }
 
   @media (prefers-reduced-motion: reduce) { .menu button[aria-current="true"]::before { animation: none; } }
 </style>
@@ -232,21 +251,21 @@
 
 <section id="experience" data-label="Experience">
   <h2>Experience</h2>
-
-  <div class="entry">
-    <h3>Vice President of Operations  |  JACE Systems</h3>
-    <div class="meta">Cherry Hill, New Jersey  |  April 2016 - August 2026</div>
+  <div class="company">
+    <h3 class="company-name">JACE Systems</h3>
+    <div class="entry">
+      <h4>Vice President of Operations</h4>
+      <div class="meta">Cherry Hill, New Jersey | April 2016 - August 2026</div>
     <p>Progressed from managing day-to-day IT and operations to directing enterprise-wide operations for a medical device manufacturer and healthcare billing organization; led a multi-year digital transformation migrating legacy systems to a cloud-based RCM (EZClaim) and Microsoft 365 environment.</p>
     <p>Owned external vendor alliances, contract negotiations, and EDI clearinghouse integrations (OfficeAlly); stepped in during a national cyberattack to rapidly negotiate, onboard, and integrate a replacement clearinghouse partner—maintaining uninterrupted revenue cycle operations under critical deadlines.</p>
     <p>Built and maintained the operational compliance infrastructure required for a Medicare-accredited medical manufacturer, successfully governing ISO guidelines, CE mark standards, ACHC accreditation, and HIPAA data security across daily operations and external audits. </p>
     <p>Directed a multi-month corporate banking migration from Santander Bank to M&T Bank—transitioning a 20+ year primary operating account and re-registering ACH/EFT remittance pipelines across insurance payors with zero missed reimbursements—while securing $69,645 in SBA PPP funding (100% audit forgiveness) and a $150,000 SBA EIDL working capital facility.</p>
-    <p>Recruited, mentored, and led a cross-functional team of seven across operations and technical systems; established repeatable SOPs and deployed enterprise-grade remote infrastructure (RealVNC, ShareFile, EZClaim) to ensure 100% operational continuity during global disruptions.
+    <p>Recruited, mentored, and led a cross-functional team of seven across operations and technical systems; established repeatable SOPs and deployed enterprise-grade remote infrastructure (RealVNC, ShareFile, EZClaim) to ensure 100% operational continuity during global disruptions.</p>
     <p>Company closed in August 2026.</p>
-  </p>
   </div>
-  <div class="entry">
-    <h3>Regional Sales &amp; Technical Services Manager | JACE Systems</h3>
-    <div class="meta">Tucson, Arizona | October 2012 - April 2016</div>
+  <div class="entry"> 
+      <h4>Regional Sales &amp; Technical Services Manager</h4>
+      <div class="meta">Tucson, Arizona | October 2012 - April 2016</div>
     <p>Assumed full responsibility for the Southwest territory following a predecessor’s departure, covering sales, equipment delivery, and technical support for orthopedic practices and surgical centers.</p>
     <p>Deployed and standardized 10 workstations for the regional sales team, reducing setup time to 2 hours and giving field staff secure remote support.</p>
     <p>Implemented Zimbra Collaboration as a HIPAA-compliant platform for 16 users, replacing standard email for transmitting patient orders and securing protected health information in transit.</p>
@@ -256,30 +275,39 @@
     <p>Promoted to Vice President of Operations</p>
   </div>
   <div class="entry">
-    <h3>Sales Associate | JACE Systems</h3>
+    <h4>Sales Associate</h4>
     <div class="meta">Cherry Hill, New Jersey | November 2012 - December 2012</div>
     <p>Fitted and configured Continuous Passive Motion (CPM) equipment in post-acute home settings, instructing patients on surgeon-prescribed protocols and device operation.</p>
     <p>Coordinated with orthopedic practices and surgical centers to schedule timely CPM equipment delivery for upcoming patient procedures.</p>
-    <p>Promoted to Regional Sales & Technical Services Manager (Southwest).</p>
+    <p>Promoted to Regional Sales &amp; Technical Services Manager (Southwest).</p>
   </div>
  <div class="entry">
-    <h3>Technical Operations Specialist | JACE Systems</h3>
+    <h4>Technical Operations Specialist</h4>
     <div class="meta">Cherry Hill, New Jersey | October 2012 - December 2012</div>
     <p>Served as primary in-house technical specialist, executing diagnostic repairs, preventive maintenance, and hardware calibration for post-operative CPM devices.</p>
     <p>Managed core Systems Administration tasks within a Windows Server environment, overseeing Active Directory user management and workstation security protocols.</p>
     <p>Cross-trained across field operations and sales logistics to cover peak demand, executing on-site CPM device deployments, client pickups, and clinical setups.</p>
   </div>
+  </div>
+
+  <div class="company">
+    <h3 class="company-name">UpSource, Inc.</h3>
   <div class="entry">
-    <h3>Technical Support Representative III | UpSource, Inc.</h3>
+    <h4>Technical Support Representative III</h4>
     <div class="meta">New Bedford, Massachusetts | October 2011 - October 2012</div>
     <p>Delivered tier-3 technical support for The Neat Company's hardware and OCR software using Oracle RightNow CRM, resolving high-priority client escalations.</p>
     <p>Received a "Kudos Award" June 2011 for providing exceptional customer service.</p>
   </div>
+  </div>
+
+  <div class="company">
+    <h3 class="company-name">Technical Solutions</h3>
   <div class="entry">
-    <h3>Systems Integrator | Technical Solutions</h3>
+    <h4>Systems Integrator</h4>
     <div class="meta">Wareham, Massachusetts | October 2011 - October 2012</div>
     <p>Executed off-site technical project installations, hardware builds, and network deployments for diverse client business environments.</p>
     <p>Performed system diagnostics, hardware repairs, and server implementations, including Microsoft Server 2003 deployment and domain administration.</p>
+  </div>
   </div>
 </section>
 
