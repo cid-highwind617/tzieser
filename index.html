@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thomas Zieser | IT Operations Specialist</title>
+<title>Thomas Zieser | IT Operations &amp; Systems Manager</title>
 <!-- Optional pixel font. If it fails to load, the monospace fallback is used. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,10 +104,20 @@
   .menu button:hover { color: var(--gold); }
   @keyframes bob { 50% { transform: translateX(4px); } }
 
-  /* HP/MP style bars for skills */
-  .stat { display: grid; grid-template-columns: 150px 1fr 40px; gap: 10px; align-items: center; margin-bottom: 6px; }
-  .bar { height: 12px; background: #000; border: 2px solid var(--border); border-radius: 3px; }
-  .bar > span { display: block; height: 100%; background: linear-gradient(to bottom, #fff27a, #e08a00); }
+
+  /* Skills: grouped chips */
+  .skill-group { margin-bottom: 18px; }
+  .skill-group h3 { font-size: 24px; color: var(--gold); margin-bottom: 8px; }
+  .alias { color: var(--dim); font-size: .75em; margin-left: 8px; }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { padding: 2px 12px; font-size: 20px; background: rgba(0,0,0,.35); border: 2px solid var(--border); border-radius: 4px; }
+  .proof { margin-top: 6px; color: var(--dim); }
+  .lbl-modern { display: none; }
+  body.modern .lbl-retro, body.modern .alias { display: none; }
+  body.modern .lbl-modern { display: inline; }
+  body.modern .skill-group h3 { font-size: 18px; }
+  body.modern .chips li { font-size: 15px; padding: 4px 14px; border: 1px solid rgba(255,255,255,.18); border-radius: 99px; background: rgba(255,255,255,.07); }
+  body.modern .proof { font-size: 15px; }
 
   .entry { margin-bottom: 24px; }
   .entry h3 {
@@ -131,7 +141,7 @@
     margin-bottom: 12px;
   }
   .company .entry:last-child { margin-bottom: 0; }
-  .entry h4 { font-size: 24px; font-weight: normal; margin: 0 0 4px; color: var(--gold);  }
+  .entry h4 { font-size: 24px; font-weight: normal; margin: 0 0 4px; }
   .meta { color: var(--dim); }
   .hint { color: var(--dim); font-size: 18px; }
   .toggle {
@@ -159,7 +169,6 @@
   .sound-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   .sound-btn .ico-x { display: none; }
   .sound-btn[aria-pressed="false"] .ico-x { display: inline; }
-  body.plain .sound-btn { background: none; border: 1px solid #999; box-shadow: none; text-shadow: none; color: #111; border-radius: 4px; }
 
   @media (max-width: 700px) {
     
@@ -168,42 +177,78 @@
     .menu ul { display: grid; grid-template-columns: 1fr 1fr; }
     .entry h3 { font-size: 24px; }
     .company-name { font-size: 24px; }
-    .stat { grid-template-columns: 110px 1fr 36px; }
         .status h1 { font-size: 36px; }
   }
 
-  /* Plain résumé mode: for recruiters in a hurry */
-  body.plain {
-    background: #fff; color: #111;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 18px;
+  /* Modern dark-glass theme (default). Retro is everything above. */
+  .jump { display: none; }
+  body.modern {
+    --text: #eceefb; --dim: #9aa0bd; --gold: #b9a8ff; --border: rgba(255,255,255,.14);
+    background: #07070d;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px; line-height: 1.6;
   }
-  body.plain::after { display: none; }
-  body.plain .window { background: none; border: 0; box-shadow: none; padding: 0; text-shadow: none; border-radius: 0; }
-  body.plain .layout { display: block; max-width: 720px; }
-  body.plain .menu { display: none; }
-  body.plain .window { margin-bottom: 16px; }
-  body.plain h1, body.plain h2 { color: #111; }
-  body.plain h2 { border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-top: 18px; }
-  body.plain .meta, body.plain .hint { color: #555; }
-  body.plain a, body.plain .toggle { color: #0645ad; }
-  body.plain .bar { border-color: #999; background: #eee; }
-  body.plain .bar > span { background: #555; }
-  body.plain .company { background: none; border: 0; border-top: 1px solid #ccc; border-radius: 0; padding: 8px 0 0; }
-  body.plain h4 { font-weight: bold; color: #111; }
+  html { scroll-behavior: smooth; }
+  body.modern::after { display: none; }
+  body.modern::before {
+    content: ""; position: fixed; inset: -20%; z-index: -1; opacity: .55; filter: blur(60px);
+    background:
+      radial-gradient(40% 40% at 20% 20%, #5b3df5, transparent 60%),
+      radial-gradient(35% 35% at 80% 30%, #0aa5e8, transparent 60%),
+      radial-gradient(40% 40% at 50% 90%, #e6338f, transparent 60%);
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+  @keyframes drift { to { transform: translate(6%, -4%) scale(1.1) rotate(8deg); } }
+  body.modern .layout { display: block; max-width: 860px; }
+  body.modern .menu, body.modern .sound-btn { display: none; }
+  body.modern .window, body.modern section {
+    background: rgba(255,255,255,.06);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.35);
+    -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+    text-shadow: none;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+  body.modern .content { background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; min-height: 0; }
+  body.modern section { scroll-margin-top: 16px; }
+  body.modern h1 {
+    font-size: clamp(38px, 8vw, 68px); font-weight: 700; letter-spacing: -1px; line-height: 1.05;
+    background: linear-gradient(90deg, #fff, #b9a8ff 60%, #7dd3fc);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  body.modern .status h1 { font-size: clamp(38px, 8vw, 68px); letter-spacing: -1px; }
+  body.modern h2 { font-size: 26px; font-weight: 600; margin-bottom: 14px; }
+  body.modern .company { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 16px 20px; }
+  body.modern .company-name { font-size: 20px; font-weight: 600; text-decoration: none; margin-bottom: 10px; }
+  body.modern .entry h3 { font-size: 19px; font-weight: 600; text-decoration: none; color: var(--gold); }
+  body.modern .entry h4 { font-size: 18px; font-weight: 600; color: #fff; }
+  body.modern .meta { font-size: 15px; }
+  body.modern a { color: #7dd3fc; }
+  body.modern .jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-top: 6px; }
+  body.modern .jump a { color: var(--text); text-decoration: none; font-size: 16px; }
+  body.modern .jump a:hover { color: var(--gold); }
+  body.modern .toggle {
+    padding: 6px 16px; border: 1px solid rgba(255,255,255,.25); border-radius: 99px;
+    background: rgba(255,255,255,.08); text-decoration: none; color: var(--text); font-size: 15px;
+  }
+  body.modern .toggle:hover { background: rgba(255,255,255,.16); }
+  @media (prefers-reduced-motion: reduce) { body.modern::before { animation: none; } html { scroll-behavior: auto; } }
 
-  @media (prefers-reduced-motion: reduce) { .menu button[aria-current="true"]::before { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .menu button[aria-current="true"]::before { animation: none; } }
 </style>
 </head>
-<body>
+<body class="modern">
  <!-- ===== TOP: STATUS BAR (your header info) ===== -->
   <div class="layout">
 <header class="window status">
   <h1>Thomas Zieser</h1>
-  <div class="meta">Class: IT Operations Management &nbsp;|&nbsp; Location: Maple Shade, New Jersey</div>
-  <div class="status-actions">
+  <div class="meta">Healthcare IT Operations | Maple Shade, New Jersey</div>
+  <nav class="jump" aria-label="Jump to section"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+    <div class="status-actions">
     <span>Status: <span style="color:var(--gold)">Open to work</span></span>
-    <button class="toggle" id="plainToggle" aria-pressed="false">Show plain résumé</button>
+    <button class="toggle" id="plainToggle" aria-pressed="true">Switch to retro mode</button>
 
 <button class="sound-btn" id="soundToggle" aria-pressed="false">
   <svg width="32" height="32" viewBox="0 0 8 8" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
@@ -241,10 +286,10 @@
   <main class="window content" id="content">
 
     <section id="about" data-label="About">
-      <h2>About Me:</h2>
-      <p>Tom is an IT Operations Specialist with over 10 years of experience in managing and optimizing IT infrastructure and operations. From 2005 to 2009, he studied at <a href="https://wit.edu" target="_blank" rel="noopener noreferrer">Wentworth Institute of Technology</a> in Boston, earning a Bachelor of Science in <a href="https://wit.edu/academics/computing-data-science/degrees/undergraduate/computer-networking" target="_blank" rel="noopener noreferrer">Computer Networking & Information Systems</a>. He brings leadership, versatility and enthusiasm to every challenge he faces </p>
-      <br>
-      <p>Tom is a loving husband and father to one boy and one large cat, currently seeking opportunities where he can apply and expand his experience in IT operations and infrastructure management. His many hobbies include aviation, birding, and building computers.</p>
+      <h2>About Me</h2>
+      <p>I'm an IT operations manager with over 13 years of experience running infrastructure, vendors, compliance, and a team of seven for a healthcare company. I'm proudest of the moments when things could have gone badly: getting claims moving again during a national cyberattack, and keeping everyone online through COVID-19.</p>
+      <p>JACE Systems closed in August 2026, and I'm looking for my next role leading IT operations, ideally in healthcare or another regulated field.</p>
+      <p>I studied Computer Networking &amp; Information Systems at Wentworth Institute of Technology in Boston, from 2005 to 2009. Outside of work, I'm a husband, a dad to one boy, and a human to one very large cat.</p>
     </section>
 
 <section id="experience" data-label="Experience">
@@ -257,7 +302,7 @@
     <p>Progressed from managing day-to-day IT and operations to directing enterprise-wide operations for a medical device manufacturer and healthcare billing organization; led a multi-year digital transformation migrating legacy systems to a cloud-based RCM (EZClaim) and Microsoft 365 environment.</p>
     <p>Owned external vendor alliances, contract negotiations, and EDI clearinghouse integrations (OfficeAlly); stepped in during a national cyberattack to rapidly negotiate, onboard, and integrate a replacement clearinghouse partner—maintaining uninterrupted revenue cycle operations under critical deadlines.</p>
     <p>Built and maintained the operational compliance infrastructure required for a Medicare-accredited medical manufacturer, successfully governing ISO guidelines, CE mark standards, ACHC accreditation, and HIPAA data security across daily operations and external audits. </p>
-    <p>Directed a multi-month corporate banking migration from Santander Bank to M&T Bank—transitioning a 20+ year primary operating account and re-registering ACH/EFT remittance pipelines across insurance payors with zero missed reimbursements—while securing over $68,000 in SBA PPP funding (100% audit forgiveness) and a $150,000 SBA EIDL working capital facility.</p>
+    <p>Directed a multi-month corporate banking migration from Santander Bank to M&T Bank—transitioning a 20+ year primary operating account and re-registering ACH/EFT remittance pipelines across insurance payors with zero missed reimbursements—while securing $69,645 in SBA PPP funding (100% audit forgiveness) and a $150,000 SBA EIDL working capital facility.</p>
     <p>Recruited, mentored, and led a cross-functional team of seven across operations and technical systems; established repeatable SOPs and deployed enterprise-grade remote infrastructure (RealVNC, ShareFile, EZClaim) to ensure 100% operational continuity during global disruptions.</p>
     <p>Company closed in August 2026.</p>
   </div>
@@ -302,7 +347,7 @@
     <h3 class="company-name">Technical Solutions</h3>
   <div class="entry">
     <h4>Systems Integrator</h4>
-    <div class="meta">Wareham, Massachusetts | October 2011 - October 2012</div>
+    <div class="meta">Wareham, Massachusetts | 2010 - 2011</div>
     <p>Executed off-site technical project installations, hardware builds, and network deployments for diverse client business environments.</p>
     <p>Performed system diagnostics, hardware repairs, and server implementations, including Microsoft Server 2003 deployment and domain administration.</p>
   </div>
@@ -311,50 +356,62 @@
 
     <section id="skills" data-label="Skills">
       <h2>Skills</h2>
-      <!-- data-level is 0 to 100. Change names and numbers freely. -->
-      <div class="stat" data-level="90"><span>Cloud Migrations</span><div class="bar"><span></span></div><b></b></div>
-      <div class="stat" data-level="80"><span>Business Continuity</span><div class="bar"><span></span></div><b></b></div>
-      <div class="stat" data-level="70"><span>Revenue Cycle Management</span><div class="bar"><span></span></div><b></b></div>
-      <div class="stat" data-level="60"><span>Compliance Analysis</span><div class="bar"><span></span></div><b></b></div>
+      <div class="skill-group">
+        <h3>IT Leadership <span class="alias">Party Leader</span></h3>
+        <ul class="chips"><li>Team Leadership (7 staff)</li><li>IT Budgeting</li><li>Vendor &amp; Contract Management</li><li>Project Management</li><li>Cross-Functional Leadership</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Infrastructure &amp; Cloud <span class="alias">Cloud Strife</span></h3>
+        <ul class="chips"><li>Microsoft 365 (Exchange, SharePoint, Teams)</li><li>Azure</li><li>Windows Server</li><li>Active Directory</li><li>Remote Access (RealVNC)</li><li>Citrix ShareFile</li><li>AWS</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Healthcare &amp; Business Systems <span class="alias">Healing Materia</span></h3>
+        <ul class="chips"><li>Revenue Cycle Management (EZClaim)</li><li>EDI / Clearinghouse (Office Ally)</li><li>ERP / MRP (ExactMAX)</li><li>CRM (Oracle RightNow)</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Compliance &amp; Continuity <span class="alias">Phoenix Down</span></h3>
+        <ul class="chips"><li>HIPAA</li><li>ACHC Accreditation</li><li>ISO</li><li>Business Continuity &amp; Disaster Recovery</li><li>Incident Response</li><li>Data &amp; System Migration</li></ul>
+      </div>
+      <p class="proof"><b class="lbl-modern">Measured by:</b><b class="lbl-retro">Limit Break:</b> 20%+ annual Microsoft 365 savings, 100% staff uptime through COVID-19, full SBA PPP loan forgiveness.</p>
     </section>
 
     <section id="projects" data-label="Projects">
       <h2>Projects</h2>
-            <div class="entry">
+      <div class="entry">
         <h3>Business Continuity Initiative</h3>
-        <p>Implemented HIPAA-compliant remote access solutions (LogMeIn, RealVNC) to ensure revenue continuity during crises. Scheduled and executed remote access protocols months prior to COVID-19 lockdowns.</p>
+        <p>Rolled out HIPAA-compliant remote access (LogMeIn, RealVNC) to protect revenue during crises, with the protocols scheduled and running months before the COVID-19 lockdowns.</p>
       </div>
       <div class="entry">
         <h3>Workflow Modernization Initiative</h3>
-        <p>Deployed HIPAA-compliant, cloud-based workflow solutions (Citrix Sharefile), improving efficiency and ensuring regulatory compliance. Changed workflow from paper-based filing to digital processes (OCR, Cloud-based storage).</p>
+        <p>Deployed HIPAA-compliant cloud workflow tools (Citrix ShareFile) and moved paper-based filing to digital processes with OCR and cloud storage, improving efficiency and regulatory compliance.</p>
       </div>
       <div class="entry">
         <h3>License Optimization Initiative</h3>
-        <p>Analyzed Microsoft 365 license usage and implemented optimization strategies, resulting in cost savings of over 20% annually.</p>
+        <p>Analyzed Microsoft 365 license usage and put optimization strategies in place, saving over 20% annually.</p>
       </div>
       <div class="entry">
         <h3>PBX Replacement Project</h3>
-        <p>Implemented Microsoft Teams for improved communication and collaboration. Successfully retired PBX system and terminated contract with telecomm provider, saving over 10% per year in expenses.</p>
+        <p>Moved the company to Microsoft Teams for communication and collaboration, then retired the PBX system and ended the telecom contract, saving over 10% a year.</p>
       </div>
       <div class="entry">
         <h3>Data Migration Project</h3>
-        <p>Utilized Microsoft 365 licenses to facilitate seamless data migration to a HIPAA-compliant SharePoint environment.</p>
+        <p>Used existing Microsoft 365 licenses to migrate company data into a HIPAA-compliant SharePoint environment.</p>
       </div>
       <div class="entry">
         <h3>EDI Integration Project</h3>
-        <p>In the wake of the 2021 Change Healthcare cybersecurity incident, Tom was able to quikcly integrate a new EDI (OfficeAlly) within the existing infrastructure.</p>
+        <p>After the Change Healthcare cyberattack, quickly integrated a new EDI clearinghouse (Office Ally) into the existing infrastructure to keep claims flowing.</p>
       </div>
-       <div class="entry">
+      <div class="entry">
         <h3>Revenue Cycle Management Migration Project</h3>
-        <p>JACE Systems utilized a Progress-based legacy server for electronic claims billing which consumed significant resources. Tom was able to implement a new cloud-based solution, and further enhancing operational efficiency and provider remittance turnaround time.</p>
+        <p>JACE's legacy Progress-based server for electronic claims billing consumed significant resources. Replaced it with a cloud-based solution, improving operational efficiency and provider remittance turnaround time.</p>
       </div>
     </section>
 
     <section id="contact" data-label="Contact">
       <h2>Contact</h2>
       <p>Email: <a href="mailto:ziesert@gmail.com">ziesert@gmail.com</a></p>
-      <p>LinkedIn: <a href="https://www.linkedin.com/in/thomas-zieser-00b7632bb/" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/thomas-zieser-00b7632bb/</a></p>
-      <p>Résumé: <a href="Thomas_Zieser_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">Download PDF</a></p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/thomas-zieser-00b7632bb/">https://www.linkedin.com/in/thomas-zieser-00b7632bb/</a></p>
+      <p>Résumé: <a href="C:\Users\TomZieserJr\Documents\TZ website\tz-git\tzieser\Thomas_Zieser_Resume.pdf">Download PDF</a></p>
     </section>
 
   </main>
@@ -365,7 +422,8 @@
   const menuList = document.getElementById("menuList");
   const toggle = document.getElementById("plainToggle");
   let current = 0;
-  let plain = false;
+  let modern = true;
+  try { const saved = localStorage.getItem("view"); if (saved) modern = saved === "modern"; } catch (e) {}
 
   // Build the menu from the sections
   sections.forEach((sec, i) => {
@@ -378,34 +436,32 @@
   });
   const buttons = Array.from(menuList.querySelectorAll("button"));
 
-  // Fill the skill bars
-  document.querySelectorAll(".stat").forEach(stat => {
-    const level = Number(stat.dataset.level) || 0;
-    stat.querySelector(".bar > span").style.width = level + "%";
-    stat.querySelector("b").textContent = level;
-  });
 
   function select(i) {
     blip();
     current = (i + sections.length) % sections.length;
-    sections.forEach((sec, n) => { sec.hidden = !plain && n !== current; });
+    sections.forEach((sec, n) => { sec.hidden = !modern && n !== current; });
     buttons.forEach((b, n) => b.setAttribute("aria-current", n === current ? "true" : "false"));
   }
 
   // Keyboard: arrows move, Enter is handled natively by the focused button
   document.addEventListener("keydown", e => {
-    if (plain) return;
+    if (modern) return;
     if (e.key === "ArrowDown") { e.preventDefault(); select(current + 1); buttons[current].focus(); }
     if (e.key === "ArrowUp")   { e.preventDefault(); select(current - 1); buttons[current].focus(); }
   });
 
-  // Plain résumé toggle
-  toggle.addEventListener("click", () => {
-    plain = !plain;
-    document.body.classList.toggle("plain", plain);
-    toggle.setAttribute("aria-pressed", String(plain));
-    toggle.textContent = plain ? "Back to game view" : "Show plain résumé";
+  // Modern / retro toggle
+  function applyView() {
+    document.body.classList.toggle("modern", modern);
+    toggle.setAttribute("aria-pressed", String(modern));
+    toggle.textContent = modern ? "Switch to retro mode" : "Switch to modern view";
     select(current);
+  }
+  toggle.addEventListener("click", () => {
+    modern = !modern;
+    try { localStorage.setItem("view", modern ? "modern" : "retro"); } catch (e) {}
+    applyView();
   });
   // ===== Sound =====
   const soundBtn = document.getElementById("soundToggle");
@@ -436,7 +492,7 @@
     if (soundOn) blip();
   });
 
-  select(0);
+  applyView();
 </script>
 </body>
 </html>
